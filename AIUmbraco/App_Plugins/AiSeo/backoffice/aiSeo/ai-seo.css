@@ -1,0 +1,112 @@
+/* AI SEO Dashboard Styles */
+.ai-seo-dashboard .umb-box {
+    margin-bottom: 20px;
+}
+
+.ai-seo-dashboard .control-group {
+    margin-bottom: 20px;
+}
+
+.ai-seo-dashboard .control-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.ai-seo-dashboard .controls {
+    margin-bottom: 10px;
+}
+
+.ai-seo-dashboard .form-control {
+    width: 100%;
+    max-width: 600px;
+    padding: 8px 12px;
+    border: 1px solid #d8d7d9;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.ai-seo-dashboard .btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    touch-action: manipulation;
+    user-select: none;
+    background-image: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.ai-seo-dashboard .btn-primary {
+    color: #fff;
+    background-color: #1b264f;
+    border-color: #1b264f;
+}
+
+.ai-seo-dashboard .btn-primary:hover {
+    background-color: #0e1429;
+    border-color: #0e1429;
+}
+
+.ai-seo-dashboard .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ai-seo-dashboard .alert {
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.ai-seo-dashboard .alert-success {
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+}
+
+.ai-seo-dashboard .alert-error {
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+}
+
+.ai-seo-dashboard .alert-warning {
+    color: #8a6d3b;
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+}
+
+.ai-seo-dashboard ul.unstyled {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ai-seo-dashboard ul.unstyled li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.ai-seo-dashboard ul.unstyled li:last-child {
+    border-bottom: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .ai-seo-dashboard .form-control {
+        max-width: 100%;
+    }
+    
+    .ai-seo-dashboard .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

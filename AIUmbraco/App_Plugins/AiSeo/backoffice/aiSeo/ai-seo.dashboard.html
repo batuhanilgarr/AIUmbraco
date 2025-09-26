@@ -1,0 +1,84 @@
+<div class="ai-seo-dashboard" ng-controller="AiSeo.DashboardController as vm">
+    <div class="umb-dashboard">
+        <div class="dashboard-content">
+            <div class="umb-box">
+                <div class="umb-box-header">
+                    <div class="umb-box-header-title">
+                        AI SEO Settings
+                    </div>
+                </div>
+                <div class="umb-box-content">
+                    <div class="form-horizontal">
+                        <div class="control-group">
+                            <label class="control-label">AI Provider</label>
+                            <div class="controls">
+                                <select class="form-control" ng-model="vm.provider" ng-change="vm.providerChanged()">
+                                    <option value="ollama">Ollama</option>
+                                    <option value="openai">OpenAI</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="control-group" ng-if="vm.provider === 'custom'">
+                            <label class="control-label">Custom Endpoint</label>
+                            <div class="controls">
+                                <input type="text" class="form-control" ng-model="vm.settings.endpoint" placeholder="https://example.com/api/endpoint" />
+                            </div>
+                        </div>
+                        <div class="control-group" ng-if="vm.provider !== 'custom'">
+                            <label class="control-label">
+                                {{vm.provider === 'openai' ? 'OpenAI' : 'Ollama'}} Endpoint
+                            </label>
+                            <div class="controls">
+                                <input type="text" class="form-control" ng-model="vm.settings.endpoint" 
+                                    placeholder="{{vm.provider === 'openai' ? 'https://api.openai.com/v1/models' : 'http://localhost:11434/api/tags'}}" />
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">API Key (if required)</label>
+                            <div class="controls">
+                                <input type="password" class="form-control" ng-model="vm.settings.apiKey" 
+                                    placeholder="Leave empty if not required" />
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <div class="controls">
+                                <button type="button" class="btn btn-primary" 
+                                    ng-click="vm.testConnection()" 
+                                    ng-disabled="!vm.settings.endpoint || vm.isTesting">
+                                    <span ng-if="!vm.isTesting">Test Connection</span>
+                                    <span ng-if="vm.isTesting">Testing...</span>
+                                </button>
+                                <button type="button" class="btn" 
+                                    ng-click="vm.loadModels()" 
+                                    ng-disabled="!vm.settings.endpoint || vm.isLoadingModels">
+                                    <span ng-if="!vm.isLoadingModels">Load Models</span>
+                                    <span ng-if="vm.isLoadingModels">Loading Models...</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success" ng-if="vm.connectionSuccess">
+                            <i class="icon-check"></i> Connection successful!
+                        </div>
+                        <div class="alert alert-error" ng-if="vm.connectionError">
+                            <i class="icon-delete"></i> {{vm.connectionError}}
+                        </div>
+
+                        <div class="control-group" ng-if="vm.models && vm.models.length > 0">
+                            <label class="control-label">Available Models</label>
+                            <div class="controls">
+                                <ul class="unstyled">
+                                    <li ng-repeat="model in vm.models">{{model}}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

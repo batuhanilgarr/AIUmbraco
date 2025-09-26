@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/package.manifest",
+  "package": {
+    "name": "AI SEO",
+    "version": "1.0.0",
+    "allowPackageTelemetry": true,
+    "packageView": "~/App_Plugins/AiSeo/package.html"
+  },
+  "sections": [
+    {
+      "alias": "aiSeo",
+      "name": "AI SEO"
+    }
+  ],
+  "dashboards": [
+    {
+      "alias": "aiSeoDashboard",
+      "view": "~/App_Plugins/AiSeo/backoffice/aiSeo/ai-seo.dashboard.html",
+      "sections": [ "aiSeo" ],
+      "weight": 0
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/AiSeo/backoffice/aiSeo/ai-seo.resource.js",
+    "~/App_Plugins/AiSeo/backoffice/aiSeo/ai-seo.service.js",
+    "~/App_Plugins/AiSeo/backoffice/aiSeo/ai-seo.controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/AiSeo/backoffice/aiSeo/ai-seo.css"
+  ]
+}
