@@ -8,6 +8,15 @@ using Microsoft.Extensions.Logging;
 
 namespace AIUmbraco.Services;
 
+public static class StringExtensions
+{
+    public static string Truncate(this string value, int maxLength)
+    {
+        if (string.IsNullOrEmpty(value)) return value;
+        return value.Length <= maxLength ? value : value[..maxLength];
+    }
+}
+
 public class AiSeoService : IAiSeoService
 {
     private readonly IHttpClientFactory _httpClientFactory;
@@ -151,5 +160,83 @@ public class AiSeoService : IAiSeoService
     private class OpenAIModel
     {
         public string Id { get; set; } = string.Empty;
+    }
+    
+    public async Task<(string Title, string Description)> GenerateSeoContentAsync(string endpoint, string? apiKey, string model, string title, string content)
+    {
+        try
+        {
+            var client = _httpClientFactory.CreateClient();
+            if (!string.IsNullOrEmpty(apiKey))
+            {
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+            }
+
+            // Prepare the prompt for the AI
+            var prompt = $"""
+            You are an SEO expert. Please generate an optimized SEO title and meta description based on the following content.
+            
+            Original title: {title}
+            Content: {content}
+            
+            Please provide:
+            1. An SEO-optimized title (max 60 characters)
+            2. An SEO-optimized meta description (max 160 characters)
+            
+            Format your response as a JSON object with 'title' and 'description' properties.
+            """;
+
+            var requestData = new
+            {
+                model = model,
+                prompt = prompt,
+                format = "json",
+                stream = false
+            };
+
+            var fullUrl = endpoint.Replace("/api/tags", "/api/generate").Replace("/v1/models", "/v1/chat/completions");
+            
+            var response = await client.PostAsJsonAsync(fullUrl, requestData);
+            response.EnsureSuccessStatusCode();
+
+            var responseContent = await response.Content.ReadAsStringAsync();
+            var jsonResponse = JsonSerializer.Deserialize<JsonElement>(responseContent);
+
+            // Extract the generated content
+            var generatedText = jsonResponse.GetProperty("response").GetString() ?? string.Empty;
+            
+            // Try to parse the JSON response
+            try
+            {
+                var result = JsonSerializer.Deserialize<SeoResult>(generatedText);
+                return (result?.Title.Trim() ?? title, 
+                        result?.Description.Trim() ?? content.Truncate(160));
+            }
+            catch
+            {
+                // If JSON parsing fails, try to extract title and description from plain text
+                var lines = generatedText.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(line => line.Trim())
+                    .Where(line => !string.IsNullOrWhiteSpace(line))
+                    .Take(2)
+                    .ToList();
+
+                var seoTitle = lines.Count > 0 ? lines[0].Truncate(60) : title.Truncate(60);
+                var seoDescription = lines.Count > 1 ? lines[1].Truncate(160) : content.Truncate(160);
+                
+                return (seoTitle, seoDescription);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error generating SEO content");
+            return (title.Truncate(60), content.Truncate(160));
+        }
+    }
+
+    private class SeoResult
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
     }
 }
